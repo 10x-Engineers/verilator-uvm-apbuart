@@ -100,7 +100,12 @@ task uart_monitor::monitor_and_send ();
 		repeat(cfg.frame_len) 
 		begin
 			repeat(cfg.baud_rate)@(posedge vifuart.PCLK);
+`ifdef FIX_OOB
+			// Only 32 payload bits exist; bits beyond 31 must be dropped (Verilator wraps them onto 0..3).
+			if (count < 32) receive_reg[count[4:0]] = `MONUART_IF.Tx;
+`else
 			receive_reg[count]  = `MONUART_IF.Tx;
+`endif
 			count=count+1;
 		end		
 		if(parity_en)  // if parity is enabled

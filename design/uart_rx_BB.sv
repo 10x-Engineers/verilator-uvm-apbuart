@@ -335,7 +335,13 @@ begin
 
 	if(bit_enable)
 	begin
+`ifdef FIX_OOB
+		// IEEE 1800 11.5.1: out-of-range writes are ignored; Verilator truncates the
+		// 6-bit index to 5 bits and wraps onto bits 0..3 instead, so guard it explicitly.
+		if (index_count < `DATA_WIDTH) store_data[index_count[4:0]]	<=	RX;
+`else
 		store_data[index_count]	<=	RX;	
+`endif
 		parity_temp[bit_count]	<=	RX;
 	end
 	else if(index_cnt_oprtr)

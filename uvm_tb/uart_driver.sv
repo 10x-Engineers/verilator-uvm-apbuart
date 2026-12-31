@@ -1,4 +1,4 @@
-`ifndef VERILATOR
+`ifndef WA_MODPORT
   `define DRIVUART_IF vifuart.DRIVER.driver_cb
 `else
   `define DRIVUART_IF vifuart.driver_cb

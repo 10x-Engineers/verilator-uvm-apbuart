@@ -15,7 +15,7 @@ interface uart_if (input PCLK , input PRESETn);
 	  input	Tx;  
   endclocking
   
-  `ifndef VERILATOR
+  `ifndef WA_MODPORT
     // modports
     modport DRIVER  (clocking driver_cb , input PCLK,PRESETn);
     modport MONITOR (clocking monitor_cb , input PCLK,PRESETn);

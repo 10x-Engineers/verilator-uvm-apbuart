@@ -28,8 +28,8 @@ class uart_config extends uvm_object;
     `uvm_field_enum(uvm_active_passive_enum, is_active, UVM_ALL_ON)
   `uvm_object_utils_end
 
-	`ifndef VERILATOR 
-    constraint c_frame_len  {frame_len  inside {5,6,7,8}};}
+	`ifndef WA_FRAMELEN 
+    constraint c_frame_len  {frame_len  inside {5,6,7,8};}
   `else
     constraint c_frame_len  {frame_len  == 8;}
   `endif

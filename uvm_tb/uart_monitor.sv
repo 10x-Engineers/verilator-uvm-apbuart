@@ -1,4 +1,4 @@
-`ifndef VERILATOR
+`ifndef WA_MODPORT
 	`define MONUART_IF vifuart.MONITOR.monitor_cb
 `else
 	`define MONUART_IF vifuart.monitor_cb

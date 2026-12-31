@@ -48,7 +48,7 @@ task config_apbuart::body();
 	apbuart_sq_copy 	= apb_transaction::type_id::create("apbuart_sq_copy");
 	cfg 							= uart_config::type_id::create("cfg");
 	
-	`ifndef VERILATOR 
+	`ifndef WA_UVM_DO_WITH 
 		// Write data for Configuring the registers
 		`uvm_do_with(apbuart_sq,{apbuart_sq.PWRITE == 1'b1;
                           	 apbuart_sq.PADDR  == cfg.baud_config_addr;}

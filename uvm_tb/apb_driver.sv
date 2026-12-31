@@ -1,5 +1,8 @@
-// `define DRIVAPB_IF vifapb.DRIVER.driver_cb
-`define DRIVAPB_IF vifapb.driver_cb
+`ifndef WA_MODPORT
+  `define DRIVAPB_IF vifapb.DRIVER.driver_cb
+`else
+  `define DRIVAPB_IF vifapb.driver_cb
+`endif
 
 class apb_driver extends uvm_driver #(apb_transaction);
 	`uvm_component_utils(apb_driver)

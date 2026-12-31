@@ -1,5 +1,8 @@
-// `define MONAPB_IF vifapb.MONITOR.monitor_cb
-`define MONAPB_IF vifapb.monitor_cb
+`ifndef WA_MODPORT
+  `define MONAPB_IF vifapb.MONITOR.monitor_cb
+`else
+  `define MONAPB_IF vifapb.monitor_cb
+`endif
 
 class apb_monitor extends uvm_monitor;
   

@@ -11,7 +11,7 @@ module apbuart_property(
     input   logic [32-1:0]  PRDATA
 	);
 
-	`ifndef VERILATOR
+	`ifndef WA_SVA_SEQ
  		sequence APB_WRITE_CYCLE;
 			(PWRITE throughout (PSELx && PENABLE)) ;
  		endsequence
@@ -44,7 +44,7 @@ module apbuart_property(
 //	`ifdef ACCESS_state
 		property ACCESS_state;
 			@(posedge PCLK) disable iff (!PRESETn)
-				`ifndef VERILATOR
+				`ifndef WA_SVA_DELAY
 					$rose(PSELx) |->  ##1($rose(PENABLE));
 				`else
 					$rose(PSELx) |=>  ($rose(PENABLE));
@@ -121,7 +121,7 @@ module apbuart_property(
 //   PRDATA shouldn't be unknown in read operation upon the assertion of PREADY
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%//
 //	`ifdef valid_PRDATA_in_read_operation
-	`ifndef VERILATOR	
+	`ifndef WA_SVA_AND	
 		property valid_PRDATA_in_read_operation;
 			@(posedge PCLK) disable iff (!PRESETn)
 				(PREADY and APB_READ_CYCLE) |-> !($isunknown(PRDATA));

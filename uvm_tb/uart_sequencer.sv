@@ -1,4 +1,4 @@
-`ifndef VERILATOR
+`ifndef WA_SEQR
 class uart_sequencer extends uvm_sequencer#(uart_transaction); 
 `else
 class uart_sequencer extends uvm_sequencer#(uart_transaction, uart_transaction); // work around to resolve verilator error

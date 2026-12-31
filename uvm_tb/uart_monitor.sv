@@ -94,6 +94,12 @@ task uart_monitor::monitor_and_send ();
 	count 	= 0;
 	count1 	= 1;
 	for(int i=0;i<LT;i++) begin
+`ifdef FIX_MON_START
+    // A start bit is a high->low transition: require the line to be idle/stop (high) first.
+    // Without this, the unsampled clocking var (0 in 2-state) at the first clock, or a 0 data/parity
+    // bit after a mis-sync, is taken as a start bit and the monitor runs out of phase with Tx.
+    wait(`MONUART_IF.Tx);
+`endif
     wait(!`MONUART_IF.Tx);  // waiting for start bit
 		cfg_settings();
 		repeat(cfg.baud_rate/2)@(posedge vifuart.PCLK);
